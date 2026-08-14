@@ -16,7 +16,7 @@ const tenantSchema = z.object({
 export const tenantController = {
   async list(req: Request, res: Response, next: NextFunction) {
     try {
-      const tenants = await tenantService.list();
+      const tenants = await tenantService.list(req.user!.userId);
       return ok(res, tenants);
     } catch (error) {
       return next(error);
@@ -25,7 +25,7 @@ export const tenantController = {
 
   async getById(req: Request, res: Response, next: NextFunction) {
     try {
-      const tenant = await tenantService.getById(req.params.id);
+      const tenant = await tenantService.getById(req.params.id, req.user!.userId);
       return ok(res, tenant);
     } catch (error) {
       return next(error);
@@ -35,7 +35,7 @@ export const tenantController = {
   async create(req: Request, res: Response, next: NextFunction) {
     try {
       const data = tenantSchema.parse(req.body);
-      const tenant = await tenantService.create(data);
+      const tenant = await tenantService.create(req.user!.userId, data);
       return ok(res, tenant, 201);
     } catch (error) {
       return next(error);
@@ -45,7 +45,7 @@ export const tenantController = {
   async update(req: Request, res: Response, next: NextFunction) {
     try {
       const data = tenantSchema.partial().parse(req.body);
-      const tenant = await tenantService.update(req.params.id, data);
+      const tenant = await tenantService.update(req.params.id, req.user!.userId, data);
       return ok(res, tenant);
     } catch (error) {
       return next(error);
@@ -54,7 +54,7 @@ export const tenantController = {
 
   async remove(req: Request, res: Response, next: NextFunction) {
     try {
-      await tenantService.remove(req.params.id);
+      await tenantService.remove(req.params.id, req.user!.userId);
       return ok(res, { message: "Inquilino eliminado correctamente." });
     } catch (error) {
       return next(error);
@@ -64,7 +64,7 @@ export const tenantController = {
   async expiringContracts(req: Request, res: Response, next: NextFunction) {
     try {
       const days = req.query.days ? Number(req.query.days) : 30;
-      const tenants = await tenantService.getExpiringContracts(days);
+      const tenants = await tenantService.getExpiringContracts(req.user!.userId, days);
       return ok(res, tenants);
     } catch (error) {
       return next(error);

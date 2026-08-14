@@ -12,21 +12,26 @@ interface TenantInput {
 }
 
 export const tenantService = {
-  list() {
-    return tenantRepository.findAll();
+  list(ownerId: string) {
+    return tenantRepository.findAll(ownerId);
   },
 
-  async getById(id: string) {
-    const tenant = await tenantRepository.findById(id);
+  async getById(id: string, ownerId: string) {
+    const tenant = await tenantRepository.findById(id, ownerId);
     if (!tenant) {
       throw Object.assign(new Error("Inquilino no encontrado."), { status: 404 });
     }
     return tenant;
   },
 
-  async create(input: TenantInput) {
+  async create(ownerId: string, input: TenantInput) {
     // Transacción: crea el inquilino y marca la propiedad como alquilada
     return prisma.$transaction(async (tx) => {
+      const property = await tx.property.findFirst({ where: { id: input.propertyId, ownerId } });
+      if (!property) {
+        throw Object.assign(new Error("Propiedad no encontrada."), { status: 404 });
+      }
+
       const tenant = await tx.tenant.create({
         data: {
           fullName: input.fullName,
@@ -48,20 +53,21 @@ export const tenantService = {
     });
   },
 
-  async update(id: string, input: Partial<TenantInput>) {
-    await this.getById(id);
+  async update(id: string, ownerId: string, input: Partial<TenantInput>) {
+    await this.getById(id, ownerId);
     const data: any = { ...input };
     if (input.contractStart) data.contractStart = new Date(input.contractStart);
     if (input.contractEnd) data.contractEnd = new Date(input.contractEnd);
-    return tenantRepository.update(id, data);
+    delete data.propertyId;
+    return tenantRepository.update(id, ownerId, data);
   },
 
-  async remove(id: string) {
-    await this.getById(id);
-    return tenantRepository.delete(id);
+  async remove(id: string, ownerId: string) {
+    await this.getById(id, ownerId);
+    return tenantRepository.delete(id, ownerId);
   },
 
-  getExpiringContracts(days = 30) {
-    return tenantRepository.findExpiringContracts(days);
+  getExpiringContracts(ownerId: string, days = 30) {
+    return tenantRepository.findExpiringContracts(ownerId, days);
   },
 };

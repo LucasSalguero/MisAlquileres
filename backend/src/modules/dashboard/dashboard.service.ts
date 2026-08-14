@@ -3,18 +3,18 @@ import { tenantRepository } from "../tenants/tenant.repository";
 import { paymentRepository } from "../payments/payment.repository";
 
 export const dashboardService = {
-  async getSummary() {
+  async getSummary(ownerId: string) {
     const now = new Date();
     const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
     const endOfMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59);
 
     const [totalProperties, rentedProperties, monthlyIncome, latePayments, expiringContracts] =
       await Promise.all([
-        prisma.property.count(),
-        prisma.property.count({ where: { status: "RENTED" } }),
-        paymentRepository.sumPaidByMonth(startOfMonth, endOfMonth),
-        paymentRepository.findLate(),
-        tenantRepository.findExpiringContracts(30),
+        prisma.property.count({ where: { ownerId } }),
+        prisma.property.count({ where: { ownerId, status: "RENTED" } }),
+        paymentRepository.sumPaidByMonth(ownerId, startOfMonth, endOfMonth),
+        paymentRepository.findLate(ownerId),
+        tenantRepository.findExpiringContracts(ownerId, 30),
       ]);
 
     const occupancyRate =

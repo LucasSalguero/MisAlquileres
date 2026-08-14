@@ -2,9 +2,10 @@ import { Prisma } from "@prisma/client";
 import { prisma } from "../../config/database";
 
 export const paymentRepository = {
-  findAll(filters: { tenantId?: string; propertyId?: string; status?: string } = {}) {
+  findAll(ownerId: string, filters: { tenantId?: string; propertyId?: string; status?: string } = {}) {
     return prisma.payment.findMany({
       where: {
+        property: { ownerId },
         tenantId: filters.tenantId,
         propertyId: filters.propertyId,
         status: filters.status as any,
@@ -14,36 +15,37 @@ export const paymentRepository = {
     });
   },
 
-  findById(id: string) {
-    return prisma.payment.findUnique({
-      where: { id },
+  findById(id: string, ownerId: string) {
+    return prisma.payment.findFirst({
+      where: { id, property: { ownerId } },
       include: { tenant: true, property: true },
     });
   },
 
-  create(data: Prisma.PaymentCreateInput) {
+  create(ownerId: string, data: Prisma.PaymentCreateInput) {
     return prisma.payment.create({ data });
   },
 
-  update(id: string, data: Prisma.PaymentUpdateInput) {
-    return prisma.payment.update({ where: { id }, data });
+  async update(id: string, ownerId: string, data: Prisma.PaymentUpdateInput) {
+    await prisma.payment.updateMany({ where: { id, property: { ownerId } }, data });
+    return prisma.payment.findFirstOrThrow({ where: { id, property: { ownerId } } });
   },
 
-  delete(id: string) {
-    return prisma.payment.delete({ where: { id } });
+  delete(id: string, ownerId: string) {
+    return prisma.payment.deleteMany({ where: { id, property: { ownerId } } });
   },
 
-  findLate() {
+  findLate(ownerId: string) {
     return prisma.payment.findMany({
-      where: { status: "LATE" },
+      where: { property: { ownerId }, status: "LATE" },
       include: { tenant: true, property: true },
     });
   },
 
-  sumPaidByMonth(start: Date, end: Date) {
+  sumPaidByMonth(ownerId: string, start: Date, end: Date) {
     return prisma.payment.aggregate({
       _sum: { amount: true },
-      where: { status: "PAID", correspondingMonth: { gte: start, lte: end } },
+      where: { property: { ownerId }, status: "PAID", correspondingMonth: { gte: start, lte: end } },
     });
   },
 };
