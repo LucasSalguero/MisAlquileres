@@ -100,7 +100,7 @@ export default function TenantsPage() {
         <div className="mb-4 flex justify-end">
           <button
             onClick={openCreateModal}
-            className="flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700"
+            className="flex items-center gap-2 rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-gray-900 hover:bg-brand-700"
           >
             <Plus size={16} /> Nuevo inquilino
           </button>
@@ -238,7 +238,7 @@ export default function TenantsPage() {
 
           <button
             type="submit"
-            className="w-full rounded-lg bg-brand-600 py-2.5 text-sm font-medium text-white hover:bg-brand-700"
+            className="w-full rounded-lg bg-brand-500 py-2.5 text-sm font-medium text-gray-900 hover:bg-brand-700"
           >
             {editingId ? "Guardar cambios" : "Registrar inquilino"}
           </button>

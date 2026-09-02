@@ -6,12 +6,12 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          50: "#eff6ff",
-          100: "#dbeafe",
-          500: "#3b82f6",
-          600: "#2563eb",
-          700: "#1d4ed8",
-          900: "#1e3a8a",
+          50: "#efffff",
+          100: "#dfffff",
+          500: "#B2FFFF",
+          600: "#287878",
+          700: "#82dada",
+          900: "#1d5c5c",
         },
       },
     },

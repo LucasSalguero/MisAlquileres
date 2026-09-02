@@ -13,7 +13,7 @@ import { clearToken } from "@/lib/auth";
 import { useRouter } from "next/navigation";
 
 const navItems = [
-  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/dashboard", label: "Panel", icon: LayoutDashboard },
   { href: "/properties", label: "Propiedades", icon: Building2 },
   { href: "/tenants", label: "Inquilinos", icon: Users },
   { href: "/payments", label: "Pagos", icon: Wallet },
@@ -32,7 +32,7 @@ export default function Sidebar() {
     <aside className="flex h-screen w-64 flex-col justify-between border-r border-gray-200 bg-white">
       <div>
         <div className="flex items-center gap-2 px-6 py-5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-600 text-white font-bold">
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-500 text-gray-900 font-bold">
             R
           </div>
           <span className="text-lg font-semibold text-gray-900">Rental Manager</span>

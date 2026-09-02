@@ -8,6 +8,14 @@ import StatusBadge from "@/components/ui/StatusBadge";
 import { api } from "@/lib/api";
 import { Property } from "@/types";
 
+const propertyTypeLabels: Record<string, string> = {
+  APARTMENT: "Departamento",
+  HOUSE: "Casa",
+  COMMERCIAL: "Local comercial",
+  LAND: "Terreno",
+  OTHER: "Otro",
+};
+
 const emptyForm = {
   address: "",
   type: "APARTMENT",
@@ -93,7 +101,7 @@ export default function PropertiesPage() {
         <div className="mb-4 flex justify-end">
           <button
             onClick={openCreateModal}
-            className="flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700"
+            className="flex items-center gap-2 rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-gray-900 hover:bg-brand-700"
           >
             <Plus size={16} /> Nueva propiedad
           </button>
@@ -128,7 +136,7 @@ export default function PropertiesPage() {
               {properties.map((p) => (
                 <tr key={p.id}>
                   <td className="px-4 py-3 font-medium text-gray-900">{p.address}</td>
-                  <td className="px-4 py-3 text-gray-600">{p.type}</td>
+                  <td className="px-4 py-3 text-gray-600">{propertyTypeLabels[p.type] || p.type}</td>
                   <td className="px-4 py-3 text-gray-600">${p.rentAmount}</td>
                   <td className="px-4 py-3">
                     <StatusBadge status={p.status} />
@@ -209,7 +217,7 @@ export default function PropertiesPage() {
 
           <button
             type="submit"
-            className="w-full rounded-lg bg-brand-600 py-2.5 text-sm font-medium text-white hover:bg-brand-700"
+            className="w-full rounded-lg bg-brand-500 py-2.5 text-sm font-medium text-gray-900 hover:bg-brand-700"
           >
             {editingId ? "Guardar cambios" : "Crear propiedad"}
           </button>

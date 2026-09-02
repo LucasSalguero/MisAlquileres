@@ -8,6 +8,13 @@ import StatusBadge from "@/components/ui/StatusBadge";
 import { api } from "@/lib/api";
 import { Payment, Tenant } from "@/types";
 
+const paymentMethodLabels: Record<string, string> = {
+  CASH: "Efectivo",
+  BANK_TRANSFER: "Transferencia bancaria",
+  CARD: "Tarjeta",
+  OTHER: "Otro",
+};
+
 const emptyForm = {
   amount: "",
   correspondingMonth: "",
@@ -83,7 +90,7 @@ export default function PaymentsPage() {
         <div className="mb-4 flex justify-end">
           <button
             onClick={openCreateModal}
-            className="flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700"
+            className="flex items-center gap-2 rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-gray-900 hover:bg-brand-700"
           >
             <Plus size={16} /> Registrar pago
           </button>
@@ -125,7 +132,9 @@ export default function PaymentsPage() {
                     })}
                   </td>
                   <td className="px-4 py-3 text-gray-600">${p.amount}</td>
-                  <td className="px-4 py-3 text-gray-600">{p.method}</td>
+                  <td className="px-4 py-3 text-gray-600">
+                    {paymentMethodLabels[p.method] || p.method}
+                  </td>
                   <td className="px-4 py-3">
                     <StatusBadge status={p.status} />
                   </td>
@@ -205,7 +214,7 @@ export default function PaymentsPage() {
 
           <button
             type="submit"
-            className="w-full rounded-lg bg-brand-600 py-2.5 text-sm font-medium text-white hover:bg-brand-700"
+            className="w-full rounded-lg bg-brand-500 py-2.5 text-sm font-medium text-gray-900 hover:bg-brand-700"
           >
             Registrar pago
           </button>
