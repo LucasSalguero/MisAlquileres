@@ -32,6 +32,28 @@ export const tenantService = {
         throw Object.assign(new Error("Propiedad no encontrada."), { status: 404 });
       }
 
+      const contractStart = new Date(input.contractStart);
+      const contractEnd = new Date(input.contractEnd);
+      if (Number.isNaN(contractStart.getTime()) || Number.isNaN(contractEnd.getTime())) {
+        throw Object.assign(new Error("Las fechas del contrato no son válidas."), { status: 400 });
+      }
+      if (contractStart > contractEnd) {
+        throw Object.assign(new Error("La fecha de inicio no puede ser posterior a la fecha de fin."), {
+          status: 400,
+        });
+      }
+
+      const conflictingTenant = await tx.tenant.findFirst({
+        where: {
+          propertyId: input.propertyId,
+          contractStart: { lte: contractEnd },
+          contractEnd: { gte: contractStart },
+        },
+      });
+      if (conflictingTenant) {
+        throw Object.assign(new Error("La propiedad ya está alquilada durante esas fechas."), { status: 409 });
+      }
+
       const tenant = await tx.tenant.create({
         data: {
           fullName: input.fullName,
@@ -39,8 +61,8 @@ export const tenantService = {
           phone: input.phone,
           email: input.email,
           propertyId: input.propertyId,
-          contractStart: new Date(input.contractStart),
-          contractEnd: new Date(input.contractEnd),
+          contractStart,
+          contractEnd,
         },
       });
 
@@ -54,10 +76,35 @@ export const tenantService = {
   },
 
   async update(id: string, ownerId: string, input: Partial<TenantInput>) {
-    await this.getById(id, ownerId);
+    const currentTenant = await this.getById(id, ownerId);
     const data: any = { ...input };
-    if (input.contractStart) data.contractStart = new Date(input.contractStart);
-    if (input.contractEnd) data.contractEnd = new Date(input.contractEnd);
+    const contractStart = input.contractStart
+      ? new Date(input.contractStart)
+      : new Date(currentTenant.contractStart);
+    const contractEnd = input.contractEnd
+      ? new Date(input.contractEnd)
+      : new Date(currentTenant.contractEnd);
+    if (Number.isNaN(contractStart.getTime()) || Number.isNaN(contractEnd.getTime())) {
+      throw Object.assign(new Error("Las fechas del contrato no son válidas."), { status: 400 });
+    }
+    if (contractStart > contractEnd) {
+      throw Object.assign(new Error("La fecha de inicio no puede ser posterior a la fecha de fin."), {
+        status: 400,
+      });
+    }
+    const conflictingTenant = await prisma.tenant.findFirst({
+      where: {
+        propertyId: currentTenant.propertyId,
+        id: { not: id },
+        contractStart: { lte: contractEnd },
+        contractEnd: { gte: contractStart },
+      },
+    });
+    if (conflictingTenant) {
+      throw Object.assign(new Error("La propiedad ya está alquilada durante esas fechas."), { status: 409 });
+    }
+    data.contractStart = contractStart;
+    data.contractEnd = contractEnd;
     delete data.propertyId;
     return tenantRepository.update(id, ownerId, data);
   },
