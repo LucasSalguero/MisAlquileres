@@ -96,18 +96,18 @@ export default function TenantsPage() {
     <>
       <Header title="Inquilinos" subtitle="Administrá tus inquilinos y contratos" />
 
-      <main className="flex-1 p-8">
-        <div className="mb-4 flex justify-end">
+      <main className="flex-1 p-4 sm:p-6 lg:p-8">
+        <div className="mb-4 flex justify-stretch sm:justify-end">
           <button
             onClick={openCreateModal}
-            className="flex items-center gap-2 rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-gray-900 hover:bg-brand-700"
+            className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-gray-900 hover:bg-brand-700 sm:w-auto"
           >
             <Plus size={16} /> Nuevo inquilino
           </button>
         </div>
 
-        <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
-          <table className="w-full text-left text-sm">
+        <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
+          <table className="w-full min-w-[680px] text-left text-sm">
             <thead className="bg-gray-50 text-xs uppercase text-gray-500">
               <tr>
                 <th className="px-4 py-3">Nombre</th>
@@ -145,13 +145,13 @@ export default function TenantsPage() {
                     <div className="flex justify-end gap-2">
                       <button
                         onClick={() => openEditModal(t)}
-                        className="rounded p-1.5 text-gray-500 hover:bg-gray-100"
+                        className="flex min-h-11 min-w-11 items-center justify-center rounded p-1.5 text-gray-500 hover:bg-gray-100"
                       >
                         <Pencil size={16} />
                       </button>
                       <button
                         onClick={() => handleDelete(t.id)}
-                        className="rounded p-1.5 text-red-500 hover:bg-red-50"
+                        className="flex min-h-11 min-w-11 items-center justify-center rounded p-1.5 text-red-500 hover:bg-red-50"
                       >
                         <Trash2 size={16} />
                       </button>
@@ -175,34 +175,34 @@ export default function TenantsPage() {
             placeholder="Nombre completo"
             value={form.fullName}
             onChange={(e) => setForm({ ...form, fullName: e.target.value })}
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+            className="min-h-11 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
           />
           <input
             required
             placeholder="DNI / Identificación"
             value={form.documentId}
             onChange={(e) => setForm({ ...form, documentId: e.target.value })}
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+            className="min-h-11 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
           />
           <input
             required
             placeholder="Teléfono"
             value={form.phone}
             onChange={(e) => setForm({ ...form, phone: e.target.value })}
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+            className="min-h-11 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
           />
           <input
             type="email"
             placeholder="Correo (opcional)"
             value={form.email}
             onChange={(e) => setForm({ ...form, email: e.target.value })}
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+            className="min-h-11 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
           />
           <select
             required
             value={form.propertyId}
             onChange={(e) => setForm({ ...form, propertyId: e.target.value })}
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+            className="min-h-11 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
           >
             <option value="">Seleccioná una propiedad</option>
             {properties.map((p) => (
@@ -211,7 +211,7 @@ export default function TenantsPage() {
               </option>
             ))}
           </select>
-          <div className="flex gap-3">
+          <div className="flex flex-col gap-3 sm:flex-row">
             <div className="flex-1">
               <label className="mb-1 block text-xs text-gray-500">Inicio de contrato</label>
               <input
@@ -219,7 +219,7 @@ export default function TenantsPage() {
                 type="date"
                 value={form.contractStart}
                 onChange={(e) => setForm({ ...form, contractStart: e.target.value })}
-                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+                className="min-h-11 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
               />
             </div>
             <div className="flex-1">
@@ -229,7 +229,7 @@ export default function TenantsPage() {
                 type="date"
                 value={form.contractEnd}
                 onChange={(e) => setForm({ ...form, contractEnd: e.target.value })}
-                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+                className="min-h-11 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
               />
             </div>
           </div>
@@ -238,7 +238,7 @@ export default function TenantsPage() {
 
           <button
             type="submit"
-            className="w-full rounded-lg bg-brand-500 py-2.5 text-sm font-medium text-gray-900 hover:bg-brand-700"
+            className="min-h-11 w-full rounded-lg bg-brand-500 py-2.5 text-sm font-medium text-gray-900 hover:bg-brand-700"
           >
             {editingId ? "Guardar cambios" : "Registrar inquilino"}
           </button>

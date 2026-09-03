@@ -86,18 +86,18 @@ export default function PaymentsPage() {
     <>
       <Header title="Pagos" subtitle="Registro manual de pagos de alquiler" />
 
-      <main className="flex-1 p-8">
-        <div className="mb-4 flex justify-end">
+      <main className="flex-1 p-4 sm:p-6 lg:p-8">
+        <div className="mb-4 flex justify-stretch sm:justify-end">
           <button
             onClick={openCreateModal}
-            className="flex items-center gap-2 rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-gray-900 hover:bg-brand-700"
+            className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-gray-900 hover:bg-brand-700 sm:w-auto"
           >
             <Plus size={16} /> Registrar pago
           </button>
         </div>
 
-        <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
-          <table className="w-full text-left text-sm">
+        <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
+          <table className="w-full min-w-[680px] text-left text-sm">
             <thead className="bg-gray-50 text-xs uppercase text-gray-500">
               <tr>
                 <th className="px-4 py-3">Inquilino</th>
@@ -151,7 +151,7 @@ export default function PaymentsPage() {
             required
             value={form.tenantId}
             onChange={(e) => handleTenantChange(e.target.value)}
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+            className="min-h-11 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
           >
             <option value="">Seleccioná un inquilino</option>
             {tenants.map((t) => (
@@ -168,7 +168,7 @@ export default function PaymentsPage() {
             placeholder="Monto"
             value={form.amount}
             onChange={(e) => setForm({ ...form, amount: e.target.value })}
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+            className="min-h-11 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
           />
 
           <div>
@@ -178,14 +178,14 @@ export default function PaymentsPage() {
               type="month"
               value={form.correspondingMonth}
               onChange={(e) => setForm({ ...form, correspondingMonth: e.target.value })}
-              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+              className="min-h-11 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
             />
           </div>
 
           <select
             value={form.method}
             onChange={(e) => setForm({ ...form, method: e.target.value })}
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+            className="min-h-11 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
           >
             <option value="CASH">Efectivo</option>
             <option value="BANK_TRANSFER">Transferencia</option>
@@ -196,7 +196,7 @@ export default function PaymentsPage() {
           <select
             value={form.status}
             onChange={(e) => setForm({ ...form, status: e.target.value })}
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+            className="min-h-11 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
           >
             <option value="PENDING">Pendiente</option>
             <option value="PAID">Pagado</option>
@@ -214,7 +214,7 @@ export default function PaymentsPage() {
 
           <button
             type="submit"
-            className="w-full rounded-lg bg-brand-500 py-2.5 text-sm font-medium text-gray-900 hover:bg-brand-700"
+            className="min-h-11 w-full rounded-lg bg-brand-500 py-2.5 text-sm font-medium text-gray-900 hover:bg-brand-700"
           >
             Registrar pago
           </button>

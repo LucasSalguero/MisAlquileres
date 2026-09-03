@@ -5,9 +5,9 @@ export default function DashboardGroupLayout({ children }: { children: React.Rea
   // Se puede implementar con un middleware.ts en la raíz del proyecto, o revisando
   // el token en un componente cliente antes de renderizar children.
   return (
-    <div className="flex h-screen overflow-hidden">
+    <div className="flex min-h-screen flex-col overflow-x-hidden md:h-screen md:flex-row md:overflow-hidden">
       <Sidebar />
-      <div className="flex flex-1 flex-col overflow-y-auto">{children}</div>
+      <div className="flex min-w-0 flex-1 flex-col overflow-y-auto">{children}</div>
     </div>
   );
 }

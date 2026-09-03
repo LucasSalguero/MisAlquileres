@@ -22,9 +22,9 @@ export default function DashboardPage() {
 
   return (
     <>
-      <Header title="Dashboard" subtitle="Resumen general de tu cartera de alquileres" />
+      <Header title="Panel" subtitle="Resumen general de tu cartera de alquileres" />
 
-      <main className="flex-1 p-8">
+      <main className="flex-1 p-4 sm:p-6 lg:p-8">
         {loading && <p className="text-sm text-gray-500">Cargando métricas...</p>}
         {error && <p className="text-sm text-red-600">{error}</p>}
 
@@ -58,7 +58,7 @@ export default function DashboardPage() {
             </div>
 
             <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
-              <section className="rounded-xl border border-gray-200 bg-white p-5">
+              <section className="min-w-0 rounded-xl border border-gray-200 bg-white p-4 sm:p-5">
                 <h2 className="mb-4 text-sm font-semibold text-gray-900">Inquilinos morosos</h2>
                 <ul className="divide-y divide-gray-100">
                   {summary.latePayments.length === 0 && (
@@ -72,7 +72,7 @@ export default function DashboardPage() {
                 </ul>
               </section>
 
-              <section className="rounded-xl border border-gray-200 bg-white p-5">
+              <section className="min-w-0 rounded-xl border border-gray-200 bg-white p-4 sm:p-5">
                 <h2 className="mb-4 text-sm font-semibold text-gray-900">
                   Contratos por vencer (próx. 30 días)
                 </h2>

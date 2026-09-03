@@ -1,6 +1,7 @@
 import { getToken } from "./auth";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000/api/v1";
+const configuredApiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+const API_URL = `${configuredApiUrl.replace(/\/$/, "").replace(/\/api\/v1$/, "")}/api/v1`;
 
 interface ApiOptions extends RequestInit {
   auth?: boolean;

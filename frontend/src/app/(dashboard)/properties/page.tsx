@@ -97,18 +97,18 @@ export default function PropertiesPage() {
     <>
       <Header title="Propiedades" subtitle="Gestioná tus inmuebles" />
 
-      <main className="flex-1 p-8">
-        <div className="mb-4 flex justify-end">
+      <main className="flex-1 p-4 sm:p-6 lg:p-8">
+        <div className="mb-4 flex justify-stretch sm:justify-end">
           <button
             onClick={openCreateModal}
-            className="flex items-center gap-2 rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-gray-900 hover:bg-brand-700"
+            className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-gray-900 hover:bg-brand-700 sm:w-auto"
           >
             <Plus size={16} /> Nueva propiedad
           </button>
         </div>
 
-        <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
-          <table className="w-full text-left text-sm">
+        <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
+          <table className="w-full min-w-[640px] text-left text-sm">
             <thead className="bg-gray-50 text-xs uppercase text-gray-500">
               <tr>
                 <th className="px-4 py-3">Dirección</th>
@@ -145,13 +145,13 @@ export default function PropertiesPage() {
                     <div className="flex justify-end gap-2">
                       <button
                         onClick={() => openEditModal(p)}
-                        className="rounded p-1.5 text-gray-500 hover:bg-gray-100"
+                        className="flex min-h-11 min-w-11 items-center justify-center rounded p-1.5 text-gray-500 hover:bg-gray-100"
                       >
                         <Pencil size={16} />
                       </button>
                       <button
                         onClick={() => handleDelete(p.id)}
-                        className="rounded p-1.5 text-red-500 hover:bg-red-50"
+                        className="flex min-h-11 min-w-11 items-center justify-center rounded p-1.5 text-red-500 hover:bg-red-50"
                       >
                         <Trash2 size={16} />
                       </button>
@@ -175,12 +175,12 @@ export default function PropertiesPage() {
             placeholder="Dirección"
             value={form.address}
             onChange={(e) => setForm({ ...form, address: e.target.value })}
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+            className="min-h-11 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
           />
           <select
             value={form.type}
             onChange={(e) => setForm({ ...form, type: e.target.value })}
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+            className="min-h-11 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
           >
             <option value="APARTMENT">Departamento</option>
             <option value="HOUSE">Casa</option>
@@ -195,12 +195,12 @@ export default function PropertiesPage() {
             placeholder="Valor del alquiler"
             value={form.rentAmount}
             onChange={(e) => setForm({ ...form, rentAmount: e.target.value })}
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+            className="min-h-11 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
           />
           <select
             value={form.status}
             onChange={(e) => setForm({ ...form, status: e.target.value })}
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+            className="min-h-11 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
           >
             <option value="AVAILABLE">Libre</option>
             <option value="RENTED">Alquilado</option>
@@ -210,14 +210,14 @@ export default function PropertiesPage() {
             placeholder="Descripción (opcional)"
             value={form.description}
             onChange={(e) => setForm({ ...form, description: e.target.value })}
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+            className="min-h-11 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
           />
 
           {error && <p className="text-sm text-red-600">{error}</p>}
 
           <button
             type="submit"
-            className="w-full rounded-lg bg-brand-500 py-2.5 text-sm font-medium text-gray-900 hover:bg-brand-700"
+            className="min-h-11 w-full rounded-lg bg-brand-500 py-2.5 text-sm font-medium text-gray-900 hover:bg-brand-700"
           >
             {editingId ? "Guardar cambios" : "Crear propiedad"}
           </button>
