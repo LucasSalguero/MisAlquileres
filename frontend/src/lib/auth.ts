@@ -3,8 +3,11 @@ import Cookies from "js-cookie";
 const TOKEN_KEY = "rental_manager_token";
 
 export function saveToken(token: string) {
-  // En producción, considera usar cookies httpOnly seteadas desde el backend
-  Cookies.set(TOKEN_KEY, token, { expires: 7, sameSite: "lax" });
+  Cookies.set(TOKEN_KEY, token, {
+    expires: 7,
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+    secure: process.env.NODE_ENV === "production",
+  });
 }
 
 export function getToken(): string | undefined {

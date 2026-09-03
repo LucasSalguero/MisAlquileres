@@ -21,7 +21,11 @@ export async function apiFetch<T>(path: string, options: ApiOptions = {}): Promi
     }
   }
 
-  const response = await fetch(`${API_URL}${path}`, { ...rest, headers: finalHeaders });
+  const response = await fetch(`${API_URL}${path}`, {
+    ...rest,
+    credentials: "include",
+    headers: finalHeaders,
+  });
   const json = await response.json();
 
   if (!response.ok) {
